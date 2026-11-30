@@ -43,7 +43,7 @@ Structured data is added via `<script type="application/ld+json">` tags in page 
 
 ### Scholar Pages SEO
 
-Scholar pages (`/projects/[studentSlug]`) have special SEO treatment:
+Scholar pages (`/students/[studentSlug]`) have special SEO treatment:
 
 1. **Dynamic Metadata**: Generated from student data
 2. **Scholar Image**: Student portrait used as Open Graph image
@@ -222,7 +222,7 @@ When a scholar page URL is shared, the preview card shows:
 1. **Image**: Scholar's portrait (e.g., `/elora-portrait.jpeg`)
 2. **Title**: Scholar name and background
 3. **Description**: Scholar quote and current goal
-4. **URL**: Clean, readable URL (`/projects/elora`)
+4. **URL**: Clean, readable URL (`/students/elora`)
 
 **Example Preview Card:**
 ```
@@ -236,7 +236,7 @@ When a scholar page URL is shared, the preview card shows:
 │  recognition, data science lets me   │
 │  apply it to real problems...        │
 │                                      │
-│  chessncode.com/projects/elora      │
+│  chessncode.com/students/elora      │
 └─────────────────────────────────────┘
 ```
 

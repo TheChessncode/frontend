@@ -1231,6 +1231,8 @@ export const students: Student[] = [
     graduation: {
       date: "November 2026",
       summary: "Praise has graduated from ChessNcode and completed her chess and Data Analysis curriculum, covering chess strategy, Excel, SQL, Python, data visualization, and career preparation.",
+      linkedin: "https://www.linkedin.com/in/praise-chidinma-okoro-7377981aa",
+      github: "https://github.com/praisechidinma?tab=repositories",
     },
     dataAnalysisCurriculum: praiseDataAnalysisCurriculum,
     logs: praiseLogs,

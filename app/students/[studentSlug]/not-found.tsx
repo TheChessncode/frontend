@@ -22,7 +22,7 @@ export default function NotFound() {
           moved.
         </p>
         <Link
-          href="/projects"
+          href="/students"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--brand-primary)] text-white rounded-lg hover:bg-[var(--brand-primary-dark)] transition-colors font-semibold"
         >
           <ArrowLeft className="w-5 h-5" />

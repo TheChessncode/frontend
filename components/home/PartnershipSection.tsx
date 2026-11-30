@@ -112,7 +112,7 @@ export default function PartnershipSection() {
             >
               <div className="text-center lg:text-left">
                 <div className="text-2xl lg:text-3xl font-bold text-[var(--brand-primary)]">
-                  750+
+                  1500+
                 </div>
                 <div className="text-sm text-[var(--text-tertiary)]">
                   Girls engaged through programs
@@ -136,7 +136,7 @@ export default function PartnershipSection() {
                 {[
                   { value: "2", label: "Scholars" },
                   { value: "2", label: "Graduates" },
-                  { value: "4", label: "Enrolling" },
+                  { value: "3", label: "Enrolling" },
                 ].map(({ value, label }) => (
                   <div
                     key={label}

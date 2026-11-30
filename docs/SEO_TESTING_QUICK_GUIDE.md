@@ -5,8 +5,8 @@
 ### ✅ Scholar Page Preview Cards
 
 Test these URLs:
-- `https://chessncode.com/projects/elora`
-- `https://chessncode.com/projects/praise`
+- `https://chessncode.com/students/elora`
+- `https://chessncode.com/students/praise`
 
 **Expected Preview Card:**
 - ✅ Scholar's portrait image displayed
@@ -55,7 +55,7 @@ Check: `https://chessncode.com/sitemap.xml`
 
 Should include:
 - ✅ All core pages
-- ✅ All scholar pages (`/projects/elora`, `/projects/praise`)
+- ✅ All scholar pages (`/students/elora`, `/students/praise`)
 - ✅ Correct priorities (scholars: 0.9)
 - ✅ Last modified dates
 

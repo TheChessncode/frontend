@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
+      url: `${baseUrl}/students`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -41,9 +41,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  coreRoutes.push({ url: `${baseUrl}/alumni`, lastModified, changeFrequency: 'weekly', priority: 0.9 });
   const students = getAllStudents();
   const scholarRoutes: MetadataRoute.Sitemap = students.map((student) => ({
-    url: `${baseUrl}/projects/${student.slug}`,
+    url: `${baseUrl}/students/${student.slug}`,
     lastModified,
     changeFrequency: 'weekly' as const,
     priority: 0.9,

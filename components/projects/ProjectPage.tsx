@@ -36,7 +36,7 @@ export default function ProjectPage({ studentSlug }: ProjectPageProps) {
       <StudentProjects student={student} />
       {student.graduation ? (
         <section className="bg-[var(--bg-primary)] py-16 px-4">
-          <div className="max-w-6xl mx-auto"><GraduateSummary student={student} detailed /></div>
+          <div className="max-w-6xl mx-auto"><GraduateSummary student={student} detailed showLinks={false} /></div>
         </section>
       ) : <CurriculumTimeline student={student} />}
       {/* {student.dataAnalysisCurriculum && (

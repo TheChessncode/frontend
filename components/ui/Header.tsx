@@ -22,7 +22,8 @@ export default function Header() {
   }, []);
 
   const menuItems = [
-    { name: "Projects", href: "/projects", icon: Target },
+    { name: "Students", href: "/students", icon: Target },
+    { name: "Alumni", href: "/alumni", icon: Target },
     // { name: "Impact", href: "/impact", icon: TrendingUp },
     { name: "Partners", href: "/partners", icon: Handshake },
     { name: "About", href: "/about", icon: Info },
@@ -58,10 +59,10 @@ export default function Header() {
               />
             </motion.a>
 
-            <nav className="hidden md:flex items-center md:gap-[40px] lg:gap-[60px]">
+            <nav className="hidden md:flex items-center md:gap-5 lg:gap-8">
               {menuItems.map((item) => {
                 // const IconComponent = item.icon;
-                const isActive = pathname === item.href;
+                const isActive = (pathname === item.href || pathname.startsWith(`${item.href}/`));
                 return (
                   <motion.a
                     key={item.name}
@@ -165,7 +166,7 @@ export default function Header() {
                     <div className="space-y-2">
                       {menuItems.map((item, index) => {
                         // const IconComponent = item.icon;
-                        const isActive = pathname === item.href;
+                        const isActive = (pathname === item.href || pathname.startsWith(`${item.href}/`));
                         return (
                           <motion.a
                             key={item.name}
@@ -178,7 +179,7 @@ export default function Header() {
                               "flex items-center space-x-3 p-4 rounded-xl hover:bg-[var(--bg-secondary)] transition-colors duration-200 text-lg font-medium  group" +
                               (isActive
                                 ? " bg-[var(--bg-secondary)] text-[var(--brand-primary)]"
-                                : "hidden text-[var(--text-primary)]")
+                                : " text-[var(--text-primary)]")
                             }
                           >
                             {/* <IconComponent className="w-5 h-5 text-[var(--text-tertiary)] group-hover:text-[var(--brand-primary)] transition-colors duration-200" /> */}
