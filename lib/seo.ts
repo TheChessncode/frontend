@@ -141,7 +141,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
  * Includes student-specific information and images
  */
 export function generateScholarMetadata(student: Student): Metadata {
-  const scholarUrl = `/projects/${student.slug}`;
+  const scholarUrl = `/students/${student.slug}`;
   const scholarImage = `${baseUrl}${student.image}`;
   const scholarTitle = `${student.name} - ${student.chessBackground} | Chessncode Scholar`;
   const scholarDescription = student.graduation
@@ -269,7 +269,7 @@ export function generateBreadcrumbSchema(
  * Note: Only serializes plain data, not React components
  */
 export function generateScholarSchema(student: Student) {
-  const scholarUrl = `${baseUrl}/projects/${student.slug}`;
+  const scholarUrl = `${baseUrl}/students/${student.slug}`;
   const scholarImage = `${baseUrl}${student.image}`;
 
   // Build knowsAbout array with curriculum phases (excluding React components)
@@ -304,8 +304,8 @@ export function generateScholarSchema(student: Student) {
     knowsAbout,
     memberOf: {
       "@type": "Organization",
-      name: "Chessncode Scholars",
-      url: `${baseUrl}/projects`,
+      name: student.graduation ? "ChessNCode Alumni" : "ChessNCode Students",
+      url: `${baseUrl}/${student.graduation ? "alumni" : "students"}`,
     },
   };
 }

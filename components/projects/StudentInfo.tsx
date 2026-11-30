@@ -2,6 +2,7 @@ import { Student } from "@/constants/studentsData";
 import { motion } from "framer-motion";
 import { Award, Target, Calendar, MapPin, GraduationCap } from "lucide-react";
 import Image from "next/image";
+import { GraduateLinks } from "./GraduateSummary";
 
 interface StudentInfoProps {
   student: Student;
@@ -55,6 +56,8 @@ export default function StudentInfo({ student }: StudentInfoProps) {
           </p>
         </div>
       </div>
+
+      <GraduateLinks student={student} className="justify-start" />
 
       <motion.blockquote
         className="text-xl italic text-white border-l-4 border-[var(--brand-primary)] pl-4 my-6"

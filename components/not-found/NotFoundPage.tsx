@@ -17,14 +17,15 @@ export default function NotFoundPage() {
   const quickLinks = [
     { href: "/", label: "Home" },
     { href: "/apply", label: "Apply" },
-    { href: "/projects", label: "Scholars" },
+    { href: "/students", label: "Students" },
+    { href: "/alumni", label: "Alumni" },
     { href: "/partners", label: "Partners" },
     { href: "/contact", label: "Contact" },
   ];
 
   const searchHref = query.trim()
-    ? `/projects?search=${encodeURIComponent(query.trim())}`
-    : "/projects";
+    ? `/students?search=${encodeURIComponent(query.trim())}`
+    : "/students";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">

@@ -1,14 +1,16 @@
 import { Student } from "@/constants/studentsData";
 import { CheckCircle2, GraduationCap, Github, Linkedin, ArrowUpRight } from "lucide-react";
 
-export function GraduateLinks({ student }: { student: Student }) {
+export function GraduateLinks({ student, className = "justify-center" }: { student: Student; className?: string }) {
   const links = [
     { href: student.graduation?.linkedin, label: "LinkedIn", Icon: Linkedin },
     { href: student.graduation?.github, label: "GitHub", Icon: Github },
   ].filter((link) => link.href);
 
+  if (!links.length) return null;
+
   return (
-    <div className="flex flex-wrap justify-center gap-3 mt-5">
+    <div className={`flex flex-wrap gap-3 mt-5 ${className}`}>
       {links.map(({ href, label, Icon }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer"
           aria-label={`${student.name} on ${label} (opens in a new tab)`}
@@ -20,7 +22,7 @@ export function GraduateLinks({ student }: { student: Student }) {
   );
 }
 
-export default function GraduateSummary({ student, detailed = false }: { student: Student; detailed?: boolean }) {
+export default function GraduateSummary({ student, detailed = false, showLinks = true }: { student: Student; detailed?: boolean; showLinks?: boolean }) {
   if (!student.graduation) return null;
   const phases = [...student.curriculum, ...(student.dataAnalysisCurriculum || [])];
   const completed = phases.filter((phase) => phase.status === "completed").length;
@@ -42,7 +44,7 @@ export default function GraduateSummary({ student, detailed = false }: { student
           </div>
         ))}
       </dl>
-      <GraduateLinks student={student} />
+      {showLinks && <GraduateLinks student={student} />}
       {detailed && <div className="mt-8 border-t border-[var(--border-primary)] pt-6">
         <h3 className="text-xl font-bold text-[var(--text-primary)]">Completed curriculum</h3>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">Explore the modules and skills covered during {student.name}’s program.</p>

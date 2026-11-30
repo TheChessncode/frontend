@@ -163,7 +163,7 @@ export default function StudentJourneySection() {
         >
           <h2 className="text-4xl lg:text-5xl font-bold text-[var(--text-primary)] mb-4">
             Meet Our{" "}
-            <span className="text-[var(--brand-primary)]">Scholars</span>
+            <span className="text-[var(--brand-primary)]">Graduates</span>
           </h2>
           <p className="text-lg text-[var(--text-secondary)] mb-6">
             Celebrate our graduates and explore their chess and technology learning journeys
@@ -230,7 +230,7 @@ export default function StudentJourneySection() {
               </div>
 
               <Link
-                href={`/projects/${selectedStudent.slug}`}
+                href={`/students/${selectedStudent.slug}`}
                 className="inline-flex items-center gap-2 w-full justify-center px-4 py-3 bg-[var(--brand-primary)] text-white rounded-lg hover:bg-[var(--brand-primary-dark)] transition-all text-sm font-semibold hover:shadow-md"
               >
                 {selectedStudent.graduation ? "Explore Graduate Profile" : "View Full Reflections Journal"}
