@@ -25,6 +25,7 @@ export default function Header() {
     { name: "Students", href: "/students", icon: Target },
     { name: "Alumni", href: "/alumni", icon: Target },
     // { name: "Impact", href: "/impact", icon: TrendingUp },
+    { name: "Become a tutor", href: "/tutor-apply", icon: Target },
     { name: "Partners", href: "/partners", icon: Handshake },
     { name: "About", href: "/about", icon: Info },
     { name: "Contact us", href: "/contact", icon: Mail },
@@ -192,13 +193,13 @@ export default function Header() {
 
                   <div className="p-6 border-t border-[var(--border-primary)]">
                     <motion.a
-                      href="/apply"
+                      href="/tutor-apply"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={closeMenu}
                       className="block w-full py-3 px-6 rounded-full bg-[var(--brand-primary)] text-[var(--text-inverse)] font-semibold hover:bg-[var(--brand-primary-dark)] transition-all duration-200 text-center shadow-lg"
                     >
-                      Join
+                      Become a tutor
                     </motion.a>
                   </div>
                 </div>

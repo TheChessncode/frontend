@@ -202,6 +202,9 @@ export default function Footer() {
             </div>
 
             <div className="space-y-3">
+              <Link href="/tutor-apply" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-primary)] hover:underline">
+                Teach with ChessNCode <ChevronRight className="h-4 w-4" />
+              </Link>
               {contactInfo.map((contact, index) => (
                 <motion.a
                   key={contact.text}
@@ -309,7 +312,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center space-x-6 text-sm text-[var(--text-tertiary)]">
-            <Link
+            {/* <Link
               href="/privacy"
               className="hover:text-[var(--brand-primary)] transition-colors"
             >
@@ -326,7 +329,7 @@ export default function Footer() {
               className="hover:text-[var(--brand-primary)] transition-colors"
             >
               Cookie Policy
-            </Link>
+            </Link> */}
           </div>
         </motion.div>
       </div>

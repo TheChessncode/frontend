@@ -132,11 +132,11 @@ export default function PartnershipSection() {
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">
                 Currently in ChessNCode
               </h3>
-              <div className="inline-grid grid-cols-3 divide-x divide-[var(--border-primary)] rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] py-3" aria-label="ChessNCode statistics">
+              <div className="inline-grid grid-cols-2 divide-x divide-[var(--border-primary)] rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] py-3" aria-label="ChessNCode statistics">
                 {[
-                  { value: "2", label: "Scholars" },
+                  { value: "4", label: "Scholars" },
                   { value: "2", label: "Graduates" },
-                  { value: "3", label: "Enrolling" },
+                  // { value: "3", label: "Enrolling" },
                 ].map(({ value, label }) => (
                   <div
                     key={label}

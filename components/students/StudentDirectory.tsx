@@ -1,38 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, GraduationCap, MapPin, Users } from "lucide-react";
+import { ArrowRight, GraduationCap, MapPin, Users, ArrowUpRight } from "lucide-react";
 import { getAllStudents } from "@/constants/studentsData";
 import PublicPageContainer from "@/components/ui/PublicPageContainer";
 
-// Replace these placeholders with student records once onboarding is complete.
-const onboardingStudentCount = 3;
+const gammaScholars = [
+  { track: "Data science & machine learning", country: "Kenya", mark: "DS" },
+  { track: "Data analytics", country: "Nigeria", mark: "DA" },
+  { track: "Data science & machine learning", country: "Nigeria", mark: "DS" },
+  { track: "Data analytics", country: "Kenya", mark: "DA" },
+];
 
-function OnboardingCards() {
+function GammaScholarCards() {
   return (
-    <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="group" aria-label={`${onboardingStudentCount} students are being onboarded. Profiles will be available after acceptance.`}>
-      {Array.from({ length: onboardingStudentCount }, (_, index) => (
-        <div key={index} aria-hidden="true" className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-6 sm:p-7">
-          <div className="motion-safe:animate-pulse">
-            <div className="flex items-center gap-4">
-              <div className="h-16 w-16 shrink-0 rounded-2xl bg-[var(--border-primary)]" />
-              <div className="flex-1 space-y-3">
-                <div className="h-2 w-16 rounded-full bg-[var(--border-primary)] opacity-60" />
-                <div className="h-4 w-3/4 rounded-full bg-[var(--border-primary)]" />
-                <div className="h-2 w-1/2 rounded-full bg-[var(--border-primary)] opacity-60" />
+    <section aria-labelledby="gamma-scholars-heading" className="mt-10">
+      <div className="mb-5 max-w-2xl">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)]">Gamma Cohort · Probation</p>
+        <h2 id="gamma-scholars-heading" className="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">Four scholars. Two countries. New paths into tech.</h2>
+        <p className="mt-3 leading-relaxed text-[var(--text-secondary)]">Our Gamma scholars are currently in their probation period. We’ll share their full profiles and individual stories once they pass probation</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {gammaScholars.map((scholar, index) => (
+          <article key={`${scholar.track}-${scholar.country}`} className="relative overflow-hidden rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-6 sm:p-7">
+            <div aria-hidden="true" className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-[var(--brand-primary)] opacity-[0.08] blur-2xl" />
+            <div className="relative flex items-start gap-4">
+              <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-sm font-black tracking-wider text-white">{scholar.mark}</div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-[var(--brand-primary)]">Gamma scholar {String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-xl font-bold capitalize text-[var(--text-primary)]">{scholar.track}</h3>
+                <p className="mt-2 flex items-center gap-1.5 text-sm text-[var(--text-secondary)]"><MapPin className="h-4 w-4" aria-hidden="true" />{scholar.country}</p>
               </div>
             </div>
-            <div className="mt-7 space-y-3">
-              <div className="h-3 w-4/5 rounded-full bg-[var(--border-primary)]" />
-              <div className="h-2 w-full rounded-full bg-[var(--border-primary)] opacity-60" />
-              <div className="h-2 w-2/3 rounded-full bg-[var(--border-primary)] opacity-60" />
+            <div className="relative mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-primary)] pt-4">
+              <span className="rounded-full border border-[var(--border-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]">On probation</span>
+              <span className="text-right text-xs font-medium text-[var(--text-secondary)]">Full profile after probation</span>
             </div>
-            <div className="mt-7 border-t border-[var(--border-primary)] pt-5">
-              <div className="h-8 w-full rounded-lg bg-[var(--border-primary)] opacity-50" />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -48,12 +54,12 @@ export default function StudentDirectory({ alumni = false }: { alumni?: boolean 
             </div>
             <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">{alumni ? "Our alumni. Their next moves." : "Meet our students."}</h1>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)]">{alumni ? "From chessboard strategy to practical technology skills. Meet our graduates and explore the work they’ve built." : "Follow our scholars as they learn chess, build technical skills and take their next steps into technology."}</p>
+                <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">{alumni ? "Our alumni. Their next moves." : "Meet the Gamma Cohort."}</h1>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)]">{alumni ? "From chessboard strategy to practical technology skills. Meet our graduates and explore the work they’ve built." : "Meet four scholars beginning their journeys in data science, machine learning and analytics across Kenya and Nigeria."}</p>
               </div>
               <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] px-6 py-4">
-                <span className="text-4xl font-bold text-[var(--brand-primary)]">{alumni || students.length ? students.length : onboardingStudentCount}</span>
-                <span className="text-sm text-[var(--text-secondary)]">{alumni ? "Graduates" : students.length ? "Current students" : "Students onboarding"}<br />{alumni ? "Ready for what’s next" : students.length ? "Learning and building" : "Profiles coming soon"}</span>
+                <span className="text-4xl font-bold text-[var(--brand-primary)]">{alumni ? students.length : 4}</span>
+                <span className="text-sm text-[var(--text-secondary)]">{alumni ? "Graduates" : "Gamma scholars"}<br />{alumni ? "Ready for what’s next" : "On probation"}</span>
               </div>
             </div>
             <nav aria-label="Community directories" className="mt-10 flex gap-2">
@@ -92,7 +98,7 @@ export default function StudentDirectory({ alumni = false }: { alumni?: boolean 
             <p className="mx-auto mt-3 max-w-md leading-relaxed text-[var(--text-secondary)]">{alumni ? "Graduate profiles will appear here as scholars complete their programmes." : "Our first scholars have graduated. Explore their stories in Alumni, or apply to begin your own journey."}</p>
             <Link href={alumni ? "/students" : "/alumni"} className="mt-6 inline-flex items-center gap-2 font-semibold text-[var(--brand-primary)]">{alumni ? "Meet our students" : "Meet our alumni"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>}
-          {!alumni && <OnboardingCards />}
+          {!alumni && <GammaScholarCards />}
           <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-primary)] px-6 py-6 sm:flex-row sm:items-center">
             <div><h2 className="text-xl font-bold text-[var(--text-primary)]">Your next move starts here.</h2><p className="mt-1 text-[var(--text-secondary)]">Build your own path from chess to technology.</p></div>
             <Link href="/apply" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[var(--brand-primary)] px-5 py-3 font-semibold text-white">Join ChessNCode<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
