@@ -23,7 +23,7 @@ export default function ImpactStats() {
           {[
             { value: "750+", label: "Promoting Queens: girls engaged through programs", icon: Heart, color: "var(--success)" },
             { value: "4+", label: "Promoting Queens: regions reached", icon: Globe, color: "var(--info)" },
-            { value: "ChessNCode", label: "2 scholars, 2 graduates, with 4 more enrolling. Our first graduate completed all 5 modules and earned 3 certificates.", icon: Trophy, color: "var(--warning)" }
+            { value: "Gamma Cohort", label: "Four scholars from Kenya and Nigeria are beginning their tech journeys. Full profiles will be shared after they pass probation.", icon: Trophy, color: "var(--warning)" }
           ].map((item, index) => (
             <motion.div
               key={item.label}
