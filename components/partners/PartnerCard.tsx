@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { Partner } from "@/constants/partnersData";
+import { FiscalHost } from "@/constants/partnersData";
 import Image from "next/image";
 
 interface PartnerCardProps {
-  partner: Partner;
+  fiscalHost: FiscalHost;
   index: number;
-  setSelectedPartner: (partner: Partner) => void;
+  setSelectedPartner: (fiscalHost: FiscalHost) => void;
 }
 
-export default function PartnerCard({ partner, index, setSelectedPartner }: PartnerCardProps) {
+export default function PartnerCard({ fiscalHost, index, setSelectedPartner }: PartnerCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -21,7 +21,7 @@ export default function PartnerCard({ partner, index, setSelectedPartner }: Part
         stiffness: 300,
         delay: index * 0.1 
       }}
-      onClick={() => setSelectedPartner(partner)}
+      onClick={() => setSelectedPartner(fiscalHost)}
       className="group cursor-pointer bg-[var(--bg-primary)] rounded-3xl p-6 border border-[var(--border-primary)] hover:border-[var(--brand-primary)] transition-all duration-500 shadow-sm hover:shadow-xl relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary-light)] opacity-0 group-hover:opacity-[0.03] transition-opacity duration-500"></div>
@@ -36,23 +36,26 @@ export default function PartnerCard({ partner, index, setSelectedPartner }: Part
               width={500}
               height={500}
               priority={true}
-              src={partner.logoUrl} 
-              alt={partner.partnerName}
+              src={fiscalHost.logoUrl}
+              alt={fiscalHost.name}
               className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"
             />
           </div>
           <div className="flex-1 min-w-0">
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+              ChessNCode fiscal host
+            </p>
             <h3 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)] transition-colors duration-300 truncate">
-              {partner.partnerName}
+              {fiscalHost.name}
             </h3>
             <p className="text-[var(--text-secondary)] text-sm mt-1 line-clamp-2">
-              {partner.description}
+              {fiscalHost.description}
             </p>
           </div>
         </motion.div>
 
         <div className="grid grid-cols-3 gap-3 mb-4">
-          {partner.stats.map((stat, statIndex) => (
+          {fiscalHost.stats.map((stat, statIndex) => (
             <motion.div 
               key={stat.title}
               className="text-center p-3 bg-[var(--bg-secondary)] rounded-xl group-hover:bg-[var(--bg-tertiary)] transition-colors duration-300"

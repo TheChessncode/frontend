@@ -104,7 +104,7 @@ export default function HeroSection() {
           variants={slideUpFade}
           className="text-6xl md:text-8xl font-black mb-6 text-[var(--text-inverse)]"
         >
-          Partner With{" "}
+          Meet the organizations supporting our mission:{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
             Chessncode
           </span>{" "}
@@ -131,7 +131,7 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
             <span className="relative flex items-center gap-2">
               <Handshake className="w-5 h-5" />
-              Partner with us
+              Explore our partners
             </span>
           </motion.a>
           <motion.button

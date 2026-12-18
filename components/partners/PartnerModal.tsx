@@ -1,11 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Star } from "lucide-react";
-import { Partner } from "@/constants/partnersData";
+import { FiscalHost } from "@/constants/partnersData";
 import Image from "next/image";
 
 interface PartnerModalProps {
-  selectedPartner: Partner | null;
-  setSelectedPartner: (partner: Partner | null) => void;
+  selectedPartner: FiscalHost | null;
+  setSelectedPartner: (fiscalHost: FiscalHost | null) => void;
 }
 
 export default function PartnerModal({
@@ -39,13 +39,16 @@ export default function PartnerModal({
                       height={500}
                       priority={true}
                       src={selectedPartner.logoUrl}
-                      alt={selectedPartner.partnerName}
+                      alt={selectedPartner.name}
                       className="w-full h-full object-contain"
                     />
                   </div>
                   <div>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--brand-primary)]">
+                      ChessNCode fiscal host
+                    </p>
                     <h3 className="text-2xl font-bold text-[var(--text-primary)]">
-                      {selectedPartner.partnerName}
+                      {selectedPartner.name}
                     </h3>
                     <p className="text-[var(--text-secondary)]">
                       {selectedPartner.description}
@@ -69,7 +72,7 @@ export default function PartnerModal({
                 className="bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-primary-light)] text-[var(--text-inverse)] p-4 rounded-2xl mb-6 text-center"
               >
                 <Star className="w-5 h-5 inline-block mr-2" />
-                <span className="font-semibold">{selectedPartner.tag}</span>
+                  <span className="font-semibold">{selectedPartner.note}</span>
               </motion.div>
 
               <div className="grid grid-cols-3 gap-4 mb-6">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Crown, Sparkles, Target, Users } from "lucide-react";
+import { promotingQueensFiscalHost } from "@/constants/partnersData";
 
 export default function PartnershipSection() {
   return (
@@ -68,17 +69,17 @@ export default function PartnershipSection() {
                 <Users size={20} />
               </motion.div>
               <span className="text-sm font-semibold text-[var(--brand-primary)] uppercase tracking-widest">
-                Strategic Partnership
+                Fiscal Host
               </span>
             </div>
 
             <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-[var(--text-primary)] leading-tight mb-6">
-              Strategic Partnership:{" "}
+              Fiscal host:{" "}
               <motion.span
                 className="text-[var(--brand-primary)] relative inline-block"
                 whileHover={{ scale: 1.05 }}
               >
-                Promoting Queens
+                {promotingQueensFiscalHost.name}
                 <motion.div
                   className="absolute bottom-0 left-0 w-full h-1 bg-[var(--brand-primary)]"
                   initial={{ scaleX: 0 }}
@@ -89,14 +90,7 @@ export default function PartnershipSection() {
             </h2>
 
             <p className="text-lg lg:text-xl text-[var(--text-secondary)] leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-              Promoting Queens teaches girls chess to build confidence, focus, and critical thinking. ChessNCode is the next step: a pathway from the chessboard into coding, data science, and machine learning.
-            </p>
-
-            <p className="text-lg text-[var(--text-secondary)] leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-              Founded by Promoting Queens&apos; project manager, who has been with
-              the organization since its start and serves on its board,
-              ChessNCode is built to carry Promoting Queens girls from the game
-              into tech careers.
+              {promotingQueensFiscalHost.description}
             </p>
 
             <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-4">
@@ -112,7 +106,7 @@ export default function PartnershipSection() {
             >
               <div className="text-center lg:text-left">
                 <div className="text-2xl lg:text-3xl font-bold text-[var(--brand-primary)]">
-                  1500+
+                  {promotingQueensFiscalHost.stats[0].value}
                 </div>
                 <div className="text-sm text-[var(--text-tertiary)]">
                   Girls engaged through programs
@@ -120,7 +114,7 @@ export default function PartnershipSection() {
               </div>
               <div className="text-center lg:text-left">
                 <div className="text-2xl lg:text-3xl font-bold text-[var(--brand-primary)]">
-                  4+
+                  {promotingQueensFiscalHost.stats[1].value}
                 </div>
                 <div className="text-sm text-[var(--text-tertiary)]">
                   Regions Reached
@@ -130,13 +124,12 @@ export default function PartnershipSection() {
 
             <div className="mb-8 max-w-2xl mx-auto lg:mx-0">
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">
-                Currently in ChessNCode
+                ChessNCode scholars and graduates
               </h3>
               <div className="inline-grid grid-cols-2 divide-x divide-[var(--border-primary)] rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] py-3" aria-label="ChessNCode statistics">
                 {[
-                  { value: "4", label: "Scholars" },
-                  { value: "2", label: "Graduates" },
-                  // { value: "3", label: "Enrolling" },
+                  { value: promotingQueensFiscalHost.scholars, label: "Gamma scholars" },
+                  { value: promotingQueensFiscalHost.graduates, label: "Graduates" },
                 ].map(({ value, label }) => (
                   <div
                     key={label}
@@ -152,7 +145,7 @@ export default function PartnershipSection() {
                 ))}
               </div>
               <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
-                Our first graduate completed all 5 modules and earned 3 certificates.
+                {promotingQueensFiscalHost.graduateHighlight}
               </p>
             </div>
 
@@ -214,8 +207,7 @@ export default function PartnershipSection() {
           className="mt-12 pt-8 border-t border-[var(--border-primary)]"
         >
           <p className="text-center text-[var(--text-tertiary)] text-sm">
-            Together, we&apos;re building a brighter future for the next
-            generation of female leaders
+            {promotingQueensFiscalHost.note}
           </p>
         </motion.div>
       </div>

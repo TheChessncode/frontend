@@ -5,10 +5,11 @@ import { generateMetadata as genMeta, generateBreadcrumbSchema, generateWebPageS
 
 export const metadata: Metadata = genMeta({
   title: 'Partners - Chessncode',
-  description: 'Meet our partners who support Chessncode\'s mission to empower girls and women through chess and coding education. Join us in transforming lives.',
+  description: 'Meet the organizations connected to ChessNCode. Promoting Queens is currently our fiscal host, supporting our mission to empower girls and women through chess and technology education.',
   keywords: [
     'partners',
     'partnerships',
+    'Promoting Queens',
     'sponsors',
     'supporters',
     'collaboration',
@@ -25,7 +26,7 @@ export default function page() {
 
   const webpageSchema = generateWebPageSchema({
     title: 'Partners - Chessncode',
-    description: 'Meet our partners who support Chessncode\'s mission to empower girls and women through chess and coding education.',
+    description: 'Meet the organizations connected to ChessNCode. Promoting Queens is currently our fiscal host, supporting our mission to empower girls and women through chess and technology education.',
     url: '/partners',
   });
 
