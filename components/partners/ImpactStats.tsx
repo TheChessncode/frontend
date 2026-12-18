@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Heart, Globe, Trophy } from "lucide-react";
+import { promotingQueensFiscalHost } from "@/constants/partnersData";
 
 export default function ImpactStats() {
   return (
@@ -12,44 +13,47 @@ export default function ImpactStats() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold mb-6 text-[var(--text-primary)]">
-            Partnership Progress
+            Fiscal Host Impact
           </h2>
           <p className="text-lg text-[var(--text-secondary)]">
-            Promoting Queens reach and ChessNCode graduate progress
+            The reach of {promotingQueensFiscalHost.name}, ChessNCode’s current fiscal host.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { value: "750+", label: "Promoting Queens: girls engaged through programs", icon: Heart, color: "var(--success)" },
-            { value: "4+", label: "Promoting Queens: regions reached", icon: Globe, color: "var(--info)" },
-            { value: "Gamma Cohort", label: "Four scholars from Kenya and Nigeria are beginning their tech journeys. Full profiles will be shared after they pass probation.", icon: Trophy, color: "var(--warning)" }
-          ].map((item, index) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={{ y: -5, scale: 1.02 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
-              className="text-center p-8 bg-[var(--bg-primary)] rounded-3xl border border-[var(--border-primary)] shadow-sm hover:shadow-lg transition-all duration-300"
-            >
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {promotingQueensFiscalHost.stats.map((stat, index) => {
+            const Icon = [Heart, Globe, Trophy][index];
+            const color = ["var(--success)", "var(--info)", "var(--warning)"][index];
+            return (
               <motion.div
-                className="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center"
-                style={{ backgroundColor: item.color }}
-                whileHover={{ scale: 1.1, rotate: 5 }}
+                key={stat.title}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2 }}
+                className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-8 text-center shadow-sm transition-all duration-300 hover:shadow-lg"
               >
-                <item.icon className="w-8 h-8 text-[var(--text-inverse)]" />
+                <motion.div
+                  className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl"
+                  style={{ backgroundColor: color }}
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                >
+                  <Icon className="h-8 w-8 text-[var(--text-inverse)]" />
+                </motion.div>
+                <div className="mb-2 text-3xl font-bold" style={{ color }}>
+                  {stat.value}
+                </div>
+                <div className="font-semibold text-[var(--text-secondary)]">
+                  {stat.title}
+                </div>
               </motion.div>
-              <div className="text-3xl font-bold mb-2" style={{ color: item.color }}>
-                {item.value}
-              </div>
-              <div className="text-[var(--text-secondary)] font-semibold">
-                {item.label}
-              </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
+        <p className="mt-8 text-center text-sm text-[var(--text-secondary)]">
+          {promotingQueensFiscalHost.graduateHighlight}
+        </p>
       </div>
     </section>
   );
